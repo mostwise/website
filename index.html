@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Dylan · wisest.cc</title>
+		<meta name="description" content="My personal projects, writing, and some of the things I use." />
+		<meta name="theme-color" content="#050d09" />
+		<meta property="og:title" content="Dylan · wisest.cc" />
+		<meta property="og:description" content="My personal projects, writing, and some of the things I use." />
+		<meta property="og:url" content="https://wisest.cc" />
+		<meta property="og:type" content="website" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<style>
+			/* Loader styles live here so they paint before any script or stylesheet arrives. */
+			html {
+				background: #050d09;
+			}
+			body {
+				margin: 0;
+			}
+			.loader {
+				position: fixed;
+				inset: 0;
+				z-index: 100;
+				display: grid;
+				place-items: center;
+				background: #050d09;
+				color: #d6e8dc;
+				font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+				transition:
+					opacity 1s cubic-bezier(0.16, 1, 0.3, 1) 0.45s,
+					visibility 0s linear 1.45s;
+			}
+			.loader.is-done {
+				opacity: 0;
+				visibility: hidden;
+				pointer-events: none;
+			}
+			.loader__inner {
+				display: grid;
+				justify-items: center;
+				width: min(18rem, 76vw);
+				transition:
+					opacity 0.45s ease,
+					transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+			}
+			.loader.is-done .loader__inner {
+				opacity: 0;
+				transform: translateY(-1.5rem);
+			}
+			.loader__mark {
+				width: 3rem;
+				height: auto;
+				margin-bottom: 1.75rem;
+				overflow: visible;
+			}
+			.loader__mark .outline {
+				fill: none;
+				stroke: #5d7a69;
+				stroke-width: 1;
+				stroke-linejoin: round;
+				vector-effect: non-scaling-stroke;
+			}
+			.loader__mark .solid {
+				fill: #d6e8dc;
+			}
+			.loader__count {
+				display: flex;
+				align-items: flex-start;
+				margin: 0;
+				font-size: clamp(4rem, 15vw, 7rem);
+				font-weight: 300;
+				font-variant-numeric: tabular-nums;
+				line-height: 0.9;
+				letter-spacing: -0.05em;
+			}
+			.loader__pct {
+				margin: 0.3em 0 0 0.2em;
+				font-size: 0.3em;
+				letter-spacing: 0;
+				color: #7f9a8b;
+			}
+			.loader__bar {
+				width: 100%;
+				height: 1px;
+				margin: 1.75rem 0 1.1rem;
+				overflow: hidden;
+				background: rgb(214 232 220 / 0.14);
+			}
+			.loader__bar span {
+				display: block;
+				height: 100%;
+				background: #d6e8dc;
+				transform: scaleX(0);
+				transform-origin: left center;
+			}
+			.loader__log {
+				display: grid;
+				gap: 0.4rem;
+				width: 100%;
+				margin: 0;
+				font-size: 0.6875rem;
+				letter-spacing: 0.04em;
+			}
+			.loader__log div {
+				display: flex;
+				justify-content: space-between;
+				gap: 1rem;
+			}
+			.loader__log dt {
+				color: #7f9a8b;
+			}
+			.loader__log dd {
+				margin: 0;
+				color: #b4cbbc;
+				font-variant-numeric: tabular-nums;
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.loader,
+				.loader__inner {
+					transition-duration: 0.01ms;
+					transition-delay: 0s;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div
+			class="loader"
+			id="loader"
+			role="progressbar"
+			aria-label="Loading"
+			aria-valuemin="0"
+			aria-valuemax="100"
+			aria-valuenow="0"
+		>
+			<div class="loader__inner">
+				<svg class="loader__mark" viewBox="1 0 62 44" aria-hidden="true">
+					<defs>
+						<clipPath id="loader-fill">
+							<rect data-fill x="0" y="44" width="64" height="44" />
+						</clipPath>
+					</defs>
+					<path
+						class="outline"
+						d="M61 25 54 20 49 19.5 45 23 38 29 26 33 13 35 3 33 5 40 17 40 32 42 45 37 52 30 56 27ZM44 28 40 18 33 9 26 2 21 8 25 12 18 15 24 19 19 23 30 31Z"
+					/>
+					<path
+						class="solid"
+						clip-path="url(#loader-fill)"
+						d="M61 25 54 20 49 19.5 45 23 38 29 26 33 13 35 3 33 5 40 17 40 32 42 45 37 52 30 56 27ZM44 28 40 18 33 9 26 2 21 8 25 12 18 15 24 19 19 23 30 31Z"
+					/>
+				</svg>
+				<p class="loader__count"><span data-count>0</span><span class="loader__pct">%</span></p>
+				<div class="loader__bar"><span data-bar></span></div>
+				<dl class="loader__log">
+					<div><dt>fonts</dt><dd data-log="fonts">waiting</dd></div>
+					<div><dt>shaders</dt><dd data-log="gpu">waiting</dd></div>
+				</dl>
+			</div>
+		</div>
+
+		<canvas id="sky" aria-hidden="true"></canvas>
+		<div id="app"></div>
+
+		<noscript>
+			<style>
+				.loader {
+					display: none;
+				}
+			</style>
+			<p style="max-width: 36rem; margin: 20vh auto; padding: 0 1.5rem; color: #e3efe6; font: 1.125rem/1.6 Georgia, serif">
+				Hey, I'm Dylan. This site needs JavaScript for the doves. Meanwhile:
+				<a style="color: #9fe6b8" href="https://github.com/mostwise">github</a>,
+				<a style="color: #9fe6b8" href="https://blog.wisest.cc">blog</a>,
+				<a style="color: #9fe6b8" href="mailto:wise@wisest.cc">wise@wisest.cc</a>.
+			</p>
+		</noscript>
+
+		<script type="module" src="/src/main.ts"></script>
+	</body>
+</html>

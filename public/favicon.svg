@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>wisest.cc</title>
+	<rect width="64" height="64" fill="#050d09" />
+	<path
+		fill="#9fe6b8"
+		transform="translate(0 10)"
+		d="M61 25 54 20 49 19.5 45 23 38 29 26 33 13 35 3 33 5 40 17 40 32 42 45 37 52 30 56 27ZM44 28 40 18 33 9 26 2 21 8 25 12 18 15 24 19 19 23 30 31Z"
+	/>
+</svg>
