@@ -84,9 +84,7 @@ I needed a way to keep myself on track. I use it myself.</p>`,
 		year: "2026",
 		status: "archived",
 		stack: ["SvelteKit", "Svelte 5", "TypeScript", "Tailwind v4"],
-		links: [
-			{ label: "source", href: "https://github.com/mostwise/website/tree/v7" },
-		],
+		links: [],
 		body: `
 <p>Nord's polar-night palette, dark only, and every corner square. Discord presence via
 Lanyard, a GitHub contribution heatmap, WakaTime hours, Last.fm scrobbles, and local
